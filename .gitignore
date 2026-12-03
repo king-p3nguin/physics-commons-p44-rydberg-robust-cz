@@ -1,0 +1,17 @@
+# Never commit gated OpenPhysics-Bench task package, local drafts, or local binaries
+package/
+issue_solution.md
+issue_challenge.md
+issue_solution_body.md
+issue_challenge_body.md
+__pycache__/
+*.pyc
+src/solver
+src/explore
+src/deep_search
+src/mega_search
+src/pmp_backward
+src/pmp_deep
+src/analyze_bounds
+src/symmetry_and_homotopy
+src/homotopy_hunt

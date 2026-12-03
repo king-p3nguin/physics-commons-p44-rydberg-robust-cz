@@ -1,0 +1,39 @@
+========================================================================
+VERIFIED CERTIFICATE: cert_T14.3150_tol.json (T = 14.3150, mode = tol)
+  Witnesses        : 501 (tiers = [242, 77, 48, 134])
+  Covered interval : [-0.14580252*pi, +1.00025576*pi]
+  Covers 0?        : True (L_0 = -4.581e-01 rad)
+  Covers pi?       : True (R_last - pi_hi = +8.035e-04 rad)
+  Max adjacent gap : -2.088e-06 rad (ZERO GAPS: True)
+  Max TV iv width  : 3.002e-13
+  Min IV LB (tol  ) : 1.002169887 > 1.0 (at th0 = 0.9413535*pi, tier 3)
+  Min IV CERT_LB   : 1.003939551 > 1.0 (at th0 = 0.9413418*pi, tier 3)
+  Elapsed          : 17.8s total (14.0s witness verification)
+========================================================================
+PURE 35-digit zero-float64 check on worst witness (th0=0.9413535*pi): LB=1.002169887, CERT=1.003952830, tv_width=1.614e-24 (14.2s)
+========================================================================
+VERIFIED CERTIFICATE: cert_T14.3160_tol.json (T = 14.3160, mode = tol)
+  Witnesses        : 578 (tiers = [247, 77, 51, 203])
+  Covered interval : [-0.14578872*pi, +1.00025564*pi]
+  Covers 0?        : True (L_0 = -4.580e-01 rad)
+  Covers pi?       : True (R_last - pi_hi = +8.031e-04 rad)
+  Max adjacent gap : -9.958e-07 rad (ZERO GAPS: True)
+  Max TV iv width  : 3.801e-13
+  Min IV LB (tol  ) : 1.001050789 > 1.0 (at th0 = 0.9413585*pi, tier 3)
+  Min IV CERT_LB   : 1.002819180 > 1.0 (at th0 = 0.9413481*pi, tier 3)
+  Elapsed          : 26.8s total (21.5s witness verification)
+========================================================================
+PURE 35-digit zero-float64 check on worst witness (th0=0.9413585*pi): LB=1.001050789, CERT=1.002833437, tv_width=2.130e-24 (23.7s)
+========================================================================
+VERIFIED CERTIFICATE: cert_T14.3175_exact.json (T = 14.3175, mode = exact)
+  Witnesses        : 573 (tiers = [244, 72, 47, 210])
+  Covered interval : [-0.14576989*pi, +1.00025788*pi]
+  Covers 0?        : True (L_0 = -4.579e-01 rad)
+  Covers pi?       : True (R_last - pi_hi = +8.102e-04 rad)
+  Max adjacent gap : -9.556e-07 rad (ZERO GAPS: True)
+  Max TV iv width  : 3.801e-13
+  Min IV LB (exact) : 1.000969841 > 1.0 (at th0 = 0.9413517*pi, tier 3)
+  Min IV CERT_LB   : 1.000969841 > 1.0 (at th0 = 0.9413517*pi, tier 3)
+  Elapsed          : 27.4s total (21.8s witness verification)
+========================================================================
+PURE 35-digit zero-float64 check on worst witness (th0=0.9413517*pi): LB=1.000969841, CERT=1.000969841, tv_width=2.061e-24 (23.9s)
