@@ -34,7 +34,7 @@ All code compiled with `g++ -O3 -march=native -fopenmp -std=c++20` and run on a 
 - **`src/mega_search.cpp`** (variable-$dt$ free-$T$ ALM for `K = 12, 20, 32`, 1,000 starts each; 500k Pontryagin shots):
   - `K = 12` best `T = 15.379945` (7 active segments), `K = 20` best `T = 14.849675`, `K = 32` best `T = 14.840380`. Zero pulses below `14.32`.
 - **`src/pmp_backward.cpp` & `src/pmp_deep.cpp`** (exact 12D continuous-time Backward Pontryagin Maximum Principle shooting):
-  - Verified exact mapping from terminal multipliers $\nu \in S^{10}$ to costates $\Lambda(T)$ (max diff `6.51e-18`), conserved switching modulus `|S(t)| = 0.53947332`, and 12-digit convergence to the exact continuous-time extremal **`T* = 14.318737248575`** (`norm2 = 7.31e-20` at `N = 4096`).
+  - Verified exact mapping from terminal multipliers $\nu \in S^{10}$ to costates $\Lambda(T)$ (max diff `6.51e-18`), conserved switching modulus `|S(t)| = 0.53947332`, and 12-digit numerical shooting convergence to the continuum extremal estimate **`T* ≈ 14.318737248575`** (`norm2 = 7.31e-20` at `N = 4096`; numerical shooting estimate only, not a validated interval existence proof).
   - Unconstrained 15,000-start scan over `T in [7.60, 15.00]`: 3,006 exact hits, falling into only two extremals: **`T = 14.3187372511`** (2,611 hits, spontaneously breaking time-reversal symmetry) and **`T = 14.7388862497`** (395 hits, time-reversal symmetric $\phi(T-t) = -\phi(t)$).
   - Clamped 3,000-start scan over `T in [7.60, 14.30]` (including adaptive-step small-$|S|$ starts): `0/3000` hits; all top 15 closest trajectories pressed against `T = 14.30000` with `norm2 = 1.031e-4` matching $(|S|\Delta T)^2$.
 - **`src/symmetry_and_homotopy.cpp`** (`M = 96`, 200–300 starts each):
@@ -63,3 +63,8 @@ All code compiled with `g++ -O3 -march=native -fopenmp -std=c++20` and run on a 
   - `proof/cert_T14.3150_tol.json` (`2.46 MiB`, 501 witnesses, 17.8s): `[-0.14580252*pi, +1.00025576*pi]`, `max_gap = -2.088e-6 rad < 0`, `Min IV LB = 1.002169887 > 1.0` (pure 35-digit zero-float64 worst witness: `1.002169887`, `tv_width = 1.614e-24`).
   - `proof/cert_T14.3160_tol.json` (`4.18 MiB`, 578 witnesses, 26.8s): `[-0.14578872*pi, +1.00025564*pi]`, `max_gap = -9.958e-7 rad < 0`, `Min IV LB = 1.001050789 > 1.0` (pure 35-digit zero-float64 worst witness: `1.001050789`, `tv_width = 2.130e-24`).
   - `proof/cert_T14.3175_exact.json` (`4.26 MiB`, 573 witnesses, 27.4s): `[-0.14576989*pi, +1.00025788*pi]`, `max_gap = -9.556e-7 rad < 0`, `Min IV LB = 1.000969841 > 1.0` (pure 35-digit zero-float64 worst witness: `1.000969841`, `tv_width = 2.061e-24`).
+
+## 6. Revision Notes (2026-12-04)
+- Addressed Physics Commons #90 maintainer review points in `README.md` and `log.md` (`submission/pulse.json` and `proof/` unchanged):
+  1. Explicitly labeled `14.318737248575` as a numerical continuous-time shooting estimate (not a validated existence proof), removed the unproved exact upper endpoint `<= 14.318737248575` and `0.00864%` bracket, and stated only the proved strict lower bound `T_min,exact > 14.317500`.
+  2. Explicitly marked both optimal duration (`T_min,tol`, `T_min,exact`) and uniqueness of an optimal pulse as open, and expressed the tolerance-bracket upper endpoint using the exact checker-certified rational duration `6991585125379/488281250000 = 14.318766336776192` (upward-rounded `<= 14.318767`) instead of a truncated decimal.

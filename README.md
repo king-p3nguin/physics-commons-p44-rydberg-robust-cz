@@ -1,23 +1,24 @@
-# Physics Commons Problem 44 (`rydberg-robust-cz`): Certified Optimal Pulse & Interval-Verified Impossibility of L3 / L4
+# Physics Commons Problem 44 (`rydberg-robust-cz`): Certified L2 Pulse & Interval-Verified Impossibility of L3 / L4
 
 ## Summary of Results
 
-We resolve the open global-optimality and target-attainability questions posed in Physics Commons Problem 44 ([`rydberg-robust-cz`](https://openrsi.foundation/openrsi-physics/#task-rydberg-robust-cz)):
+We address the target-attainability and quantum-speed-limit questions posed in Physics Commons Problem 44 ([`rydberg-robust-cz`](https://openrsi.foundation/openrsi-physics/#task-rydberg-robust-cz)):
 
-1. **Interval-Certified Optimal-Branch Pulse (`submission/pulse.json`, Level A, Milestone L2):**
-   - Constructed from scratch (without using any published pulse arrays) via exact 12-dimensional continuous-time Pontryagin Maximum Principle shooting ($T^* = 14.318737248575$) and $M = 2048$ piecewise-constant refinement.
+1. **Interval-Certified L2 Pulse (`submission/pulse.json`, Level A, Milestone L2):**
+   - Constructed from scratch (without using any published pulse arrays) via 12-dimensional continuous-time Pontryagin Maximum Principle numerical shooting (numerical shooting estimate $T^* \approx 14.318737248575$, not a validated existence proof) and $M = 2048$ piecewise-constant refinement.
    - Exact rational duration:
-     $$T = \frac{6991585125379}{488281250000} = 14.318766336776192$$
-     (within $2.9 \times 10^{-5}$ of the continuum Pontryagin extremal $T^* = 14.318737248575$).
+     $$T = \frac{6991585125379}{488281250000} = 14.318766336776192 \le 14.318767$$
+     (within $2.9 \times 10^{-5}$ of the numerical continuum shooting estimate $14.318737248575$).
    - Official checker verdict (`check_output.txt`): `valid: true`, `level: "A"`, `milestone: "L2"`, `score: 30.0` (rescaled to `20.0` by `tests/judge.py`), `state_error2_upper = 7.99e-30` ($\le 10^{-10}$), `derivative_norm_upper = 2.15e-13` ($\le 10^{-8}$), `infidelity_upper = 4.95e-30` ($\le 10^{-10}$), `enclosure_width = 6.11e-56` ($\le 10^{-12}$), verified in `12.52 s`.
 
 2. **First Rigorous Quantum Speed Limit & Impossibility Proof for L3 ($T < 14.315$), Waypoint ($14.28$), and L4 ($T \le 13.50$):**
    Using a **Paley–Wiener entire-function duality theorem** on the return amplitude $h(\alpha) = \langle 0 | U_\alpha(T) | 0 \rangle \in B_{T/2}^\infty$, paired with continuous-frequency WKB Dirac-atom + $L = T/2$ cosine-residual dual witnesses, analytic zero-quadrature tail bounds, exact radial/tangential checker-tolerance bounds, and 30-digit outward-rounded `mpmath.iv` interval verification across the entire single-qubit phase circle $\theta_1 \in (-\pi, \pi]$, we **rigorously prove** (for *all* measurable global controls $|\Omega(t)| \le 1$ and *all* segment counts $M \ge 1$):
    - **Theorem 1 (Exact L3 threshold, full checker tolerances):** No pulse passing Problem 44's checker exists for any $T \le 14.315000$. Consequently, **Milestone L3 ($T < 14.315$), the pre-registered waypoint ($T = 14.28$), and Milestone L4 ($T \le 13.50$, 100 pts) are mathematically unattainable.**
-   - **Theorem 2 (Strictly inside L2, full checker tolerances):** No passing pulse exists for any $T \le 14.316000$, bracketing the minimum passing duration strictly inside L2 to within **$0.020\%$**:
-     $$14.316000 < T_{\min,\text{tol}} \le 14.318766336776.$$
-   - **Theorem 3 (Exact zero-error amplitude-robust CZ speed limit):** No exact zero-error first-order amplitude-robust global Rydberg CZ pulse exists for any $T \le 14.317500$, bracketing the universal quantum speed limit to within **$0.00864\%$**:
-     $$14.317500 < T_{\min,\text{exact}} \le 14.318737248575.$$
+   - **Theorem 2 (Strictly inside L2, full checker tolerances):** No passing pulse exists for any $T \le 14.316000$, bracketing the minimum checker-passing duration strictly inside L2 to within **$0.020\%$**:
+     $$14.316000 < T_{\min,\text{tol}} \le \frac{6991585125379}{488281250000} = 14.318766336776192 \le 14.318767.$$
+   - **Theorem 3 (Exact zero-error amplitude-robust CZ lower bound):** No exact zero-error first-order amplitude-robust global Rydberg CZ pulse exists for any $T \le 14.317500$:
+     $$T_{\min,\text{exact}} > 14.317500.$$
+     *(Here $14.318737248575$ is a numerical shooting estimate only, not a validated existence proof for an exact zero-error pulse; both the optimal duration and uniqueness remain open.)*
 
 *(Exact saved certificate statistics and verification outputs are logged in `proof/verification_output.txt`.)*
 
@@ -84,7 +85,7 @@ cp -r package/tasks/rydberg-robust-cz/tests/check.py package/tasks/rydberg-robus
 cd /tmp/pc-check && python3 -I check.py /path/to/submission
 ```
 
-### 2. Reconstruct the Optimal Pulse from Scratch
+### 2. Reconstruct the L2 Pulse from Scratch
 ```bash
 g++ -O3 -march=native -fopenmp -std=c++20 src/solver.cpp -o src/solver
 g++ -O3 -march=native -fopenmp -std=c++20 src/explore.cpp -o src/explore
@@ -114,6 +115,8 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 \
 ## What Is Proved vs. Open
 - **Proved (interval-certified, zero gaps, full circle $\theta_1 \in (-\pi, \pi]$, all measurable $|\Omega(t)| \le 1$):**
   - No pulse passing Problem 44's official checker exists for any $T \le 14.316000$ (ruling out L3 $T < 14.315$, the pre-registered waypoint $14.28$, and L4 $T \le 13.50$).
-  - No exact zero-error first-order amplitude-robust global Rydberg CZ pulse exists for any $T \le 14.317500$.
-  - Explicit interval-certified passing pulse at $T = 14.318766336776192$ ($M = 2048$, Level A / Milestone L2).
-- **Remaining micro-gap (open):** Closing the final $0.001237$ ($0.00864\%$) exact window $T_{\min,\text{exact}} \in (14.317500, 14.318737248575]$ (or $0.020\%$ tolerance window $T_{\min,\text{tol}} \in (14.316000, 14.318766336776]$) to prove exact uniqueness of the Jandura–Thompson–Pupillo extremal.
+  - No exact zero-error first-order amplitude-robust global Rydberg CZ pulse exists for any $T \le 14.317500$ (strict lower bound $T_{\min,\text{exact}} > 14.317500$).
+  - Explicit interval-certified checker-passing pulse at exact rational duration $T = \frac{6991585125379}{488281250000} = 14.318766336776192 \le 14.318767$ ($M = 2048$, Level A / Milestone L2), establishing the tolerance bracket $14.316000 < T_{\min,\text{tol}} \le \frac{6991585125379}{488281250000} = 14.318766336776192 \le 14.318767$ (width $< 0.020\%$).
+- **Open:**
+  - Exact optimal duration $T_{\min,\text{tol}} \in \left(14.316000, \frac{6991585125379}{488281250000}\right]$ (width $< 0.020\%$) and exact zero-error optimal duration $T_{\min,\text{exact}} > 14.317500$ (including a validated existence proof giving a rigorous upper bound on $T_{\min,\text{exact}}$; $14.318737248575$ is a numerical shooting estimate only).
+  - Uniqueness of an optimal pulse (both under checker tolerances and for exact zero-error amplitude-robust CZ gates).
